@@ -7,6 +7,7 @@ import resolveCommand from '../resolveCommand.js';
 import { timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
 import { findFeedbackToken, getVideoOwner } from '../utils/innerTubeCalls.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
+import { filterTransportControls } from '../ui/playerActions.js';
 import { t } from 'i18next';
 
 /**
@@ -24,6 +25,7 @@ JSON.parse = function () {
   const r = origParse.apply(this, arguments);
   try {
     filterBlockedChannels(r);
+    filterTransportControls(r, configRead);
     if (r?.videoDetails) {
       preferOriginalAudio(r);
       const details = r.videoDetails;
