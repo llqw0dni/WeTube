@@ -93,6 +93,12 @@ try {
   localConfig = {};
 }
 
+// Older releases saved the player choice under a different key from the backup.
+if (['any', 'vp9', 'av01', 'avc1'].includes(localConfig.preferredVideoCodec)) {
+  localConfig.videoPreferredCodec = localConfig.preferredVideoCodec;
+  delete localConfig.preferredVideoCodec;
+}
+
 // Migrate the former defaults once, preserving other manual-skip selections.
 if (!localConfig.sponsorBlockManualDefaultsMigrated) {
   const manual = localConfig.sponsorBlockManualSkips;

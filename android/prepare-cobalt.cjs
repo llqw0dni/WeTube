@@ -55,7 +55,19 @@ const nativeLoader = `  // WeTube embeds its userscript at build time.
 
 `;
 const scriptInclude = '#include "third_party/blink/renderer/bindings/core/v8/script_controller.h"';
+const architecture = 'third_party/blink/renderer/modules/cobalt/h5vcc_tizen_tube/h_5_vcc_tizen_tube.cc';
 const changes = new Map([
+  [architecture, replace(original(architecture), `  auto* env = base::android::AttachCurrentThread();
+  starboard::StarboardBridge* bridge = starboard::StarboardBridge::GetInstance();
+  std::string architecture =
+      bridge->GetArchitecture(env);
+  return String::FromUTF8(architecture.c_str());`, `#if defined(__aarch64__)
+  return "arm64-v8a";
+#elif defined(__arm__)
+  return "armeabi-v7a";
+#else
+  return "Unknown";
+#endif`)],
   [document, replace(docSource.slice(0, start) + nativeLoader + docSource.slice(end),
     scriptInclude, scriptInclude + '\n#include "third_party/blink/renderer/core/script/classic_script.h"')],
   [build, replace(replace(replace(original(build),

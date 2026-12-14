@@ -3,6 +3,7 @@
 import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
 import { configRead } from '../config.js';
 import { t } from 'i18next';
+import { selectUpdate, updateEndpoint } from './updateChannel.js';
 
 // If WeTube is not running on Cobalt, do nothing
 // Add a timeout since reloading the home page while the updater pop up is shown causes the pop up to instantly disappear.
@@ -15,41 +16,28 @@ setTimeout(() => {
     }
 }, 2500);
 
-function getLatestRelease() {
-    return fetch('https://api.github.com/repositories/1456693650/releases/latest')
-        .then(response => {
-            if (response.status === 404) return null;
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.json();
-        });
-}
-
-function isNewerVersion(candidate, current) {
-    if (!/^\d+\.\d+\.\d+$/.test(candidate) || !/^\d+\.\d+\.\d+$/.test(current)) return false;
-    const candidateParts = candidate.split('.').map(Number);
-    const currentParts = current.split('.').map(Number);
-    const difference = candidateParts.findIndex((part, index) => part !== currentParts[index]);
-    return difference !== -1 && candidateParts[difference] > currentParts[difference];
+function getReleases(endpoint) {
+    return fetch(endpoint).then(response => {
+        if (response.status === 404) return null;
+        if (!response.ok) throw new Error('Network response was not ok');
+        return response.json();
+    });
 }
 
 function checkForUpdates(showNoUpdateToast) {
     const currentAppVersion = window.h5vcc.tizentube.GetVersion();
     const currentEpoch = Math.floor(Date.now() / 1000);
 
-    getLatestRelease()
-        .then(release => {
-            if (!release) return;
-            const latestVersion = release.tag_name.replace('v', '');
-            const releaseDate = new Date(release.published_at).getTime() / 1000;
+    const architecture = window.h5vcc.tizentube.GetArchitecture?.();
+    const endpoint = updateEndpoint(architecture);
+    if (!endpoint) return;
 
-            const architecture = window.h5vcc.tizentube.GetArchitecture?.();
-            if (architecture && architecture !== 'arm64-v8a') return;
-            const downloadUrl = release.assets.find(asset => asset.name === 'WeTube-arm64.apk')?.browser_download_url;
-            if (!downloadUrl) return;
-
-            if (isNewerVersion(latestVersion, currentAppVersion)) {
+    getReleases(endpoint)
+        .then(releases => {
+            const update = selectUpdate(releases, architecture, currentAppVersion);
+            if (update) {
+                const { release, version: latestVersion, downloadUrl } = update;
+                const releaseDate = new Date(release.published_at).getTime() / 1000;
                 console.info(`New version available: ${latestVersion} (current: ${currentAppVersion})`);
                 const msg = `${t('settings.options.updater.releaseDate', { date: new Date(releaseDate * 1000).toLocaleString() })}\n${release.body}`.replace(/#/g, '').replace(/\*/g, '').trim();
 

@@ -80,7 +80,7 @@ const scalar = {
     routeColor: color,
     focusContainerColor: color,
     preferredVideoQuality: oneOf('auto', '2160p', '1440p', '1080p', '720p', '480p', '360p', '240p', '144p'),
-    videoPreferredCodec: oneOf('any', 'av1', 'avc', 'avc1', 'h264', 'vp8', 'vp9', 'vp09', 'hevc', 'h265'),
+    videoPreferredCodec: oneOf('any', 'av01', 'av1', 'avc', 'avc1', 'h264', 'vp8', 'vp9', 'vp09', 'hevc', 'h265'),
 };
 
 export function portableSettings(settings, defaults, { useDefaults = false } = {}) {
