@@ -16,7 +16,6 @@ function actionRoles(source) {
         return assignment?.left.split('.')[1];
     };
     return {
-        settings: method(rhs => rhs.includes('TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS')),
         engagement: method(rhs => rhs.includes('engagementActions')),
         previous: method(rhs => rhs.includes('skipNextButton') && rhs.includes('skipPreviousButton') &&
             rhs.indexOf('skipNextButton') < rhs.indexOf('skipPreviousButton')),
@@ -26,15 +25,6 @@ function actionRoles(source) {
 }
 
 function render(role) {
-    if (role === 'miniPlayer') {
-        const pip = configRead('enableSwapMPWithPIP');
-        return ButtonRenderer(false, t(pip ? 'player.pictureInPicture' : 'player.miniPlayer'), 'CLEAR_COOKIES',
-            { customAction: { action: pip ? 'ENTER_PIP' : 'ENTER_MP' } });
-    }
-    if (role === 'speed') {
-        return ButtonRenderer(false, t('player.playbackSpeed.button'), 'SPEEDOMETER',
-            { customAction: { action: 'TT_SPEED_SETTINGS_SHOW' } });
-    }
     const previous = role === 'previous';
     return ButtonRenderer(false, t(previous ? 'player.previous' : 'player.next'),
         previous ? 'SKIP_PREVIOUS' : 'SKIP_NEXT',
@@ -49,7 +39,7 @@ function install() {
         const source = Function.prototype.toString.call(original);
         if (!source.includes('TRANSPORT_CONTROLS_BUTTON_TYPE_FEATURED_ACTION')) continue;
         const roles = actionRoles(source);
-        if (!roles.engagement && !roles.settings) continue;
+        if (!roles.engagement && !roles.previous && !roles.next) continue;
         app[key] = new Proxy(original, {
             construct(target, args, newTarget) {
                 const instance = Reflect.construct(target, args, newTarget);

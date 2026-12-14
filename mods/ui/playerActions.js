@@ -1,7 +1,4 @@
 const types = {
-    settings: 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS',
-    speed: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED',
-    miniPlayer: 'TRANSPORT_CONTROLS_BUTTON_TYPE_PIP',
     superThanks: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS',
     shopping: 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING',
     askAi: 'TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON',
@@ -36,22 +33,7 @@ export function patchPlayerActionMethods(instance, roles, read, render) {
         };
     }
 
-    wrap(roles.settings, actions => {
-        if (!Array.isArray(actions) || !read('enablePatchingVideoPlayer')) return actions;
-        if (!read('enableMPButton') || actions.some(item => item?.type === types.miniPlayer)) return actions;
-        const index = actions.findIndex(item => item?.type === types.settings);
-        if (index < 0) return actions;
-        const next = actions.slice();
-        next.splice(index, 0, { type: types.miniPlayer, button: { buttonRenderer: render('miniPlayer') } });
-        return next;
-    });
-
-    wrap(roles.engagement, actions => {
-        const filtered = filterPlayerActions(actions, read);
-        if (!Array.isArray(filtered) || !read('enablePatchingVideoPlayer') ||
-            !read('enableSpeedControlsButton') || filtered.some(item => item?.type === types.speed)) return filtered;
-        return [...filtered, { type: types.speed, button: { buttonRenderer: render('speed') } }];
-    });
+    wrap(roles.engagement, actions => filterPlayerActions(actions, read));
 
     for (const role of ['previous', 'next']) {
         const key = roles[role];

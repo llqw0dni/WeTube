@@ -104,7 +104,10 @@
                             "showAIAskBtn": "Show Ask Button",
                             "showSpeedCtrlBtn": "Show Speed Controls Button",
                             "addMPBtn": "Show Mini Player Button",
-                            "swapMPWithPIP": "Swap Mini Player Button with PiP Button"
+                            "swapMPWithPIP": "Swap Mini Player Button with PiP Button",
+                            "useWeTubeSpeedMenu": "Use WeTube Speed in Playback Settings",
+                            "showMiniPlayerMenu": "Show Mini Player in Playback Settings",
+                            "preferPipMenu": "Prefer Picture in Picture in Playback Settings"
                         }
                     },
                     "preferredVideoQuality": {

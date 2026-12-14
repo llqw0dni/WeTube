@@ -345,17 +345,17 @@ export default function modernUI(update, parameters) {
                             value: 'enableAIAskButton'
                         },
                         {
-                            name: t('settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn'),
+                            name: t('settings.options.videoPlayer.options.patching.options.useWeTubeSpeedMenu'),
                             icon: 'SLOW_MOTION_VIDEO',
                             value: 'enableSpeedControlsButton'
                         },
                         {
-                            name: t('settings.options.videoPlayer.options.patching.options.addMPBtn'),
+                            name: t('settings.options.videoPlayer.options.patching.options.showMiniPlayerMenu'),
                             icon: 'CLEAR_COOKIES',
                             value: 'enableMPButton'
                         },
                         {
-                            name: t('settings.options.videoPlayer.options.patching.options.swapMPWithPIP'),
+                            name: t('settings.options.videoPlayer.options.patching.options.preferPipMenu'),
                             icon: 'CLEAR_COOKIES',
                             value: 'enableSwapMPWithPIP'
                         }

@@ -19,16 +19,16 @@ test('independent filters and playback controls use current preferences and pres
         engagement: 'engagement', settings: 'settings', previous: 'previous', next: 'missing',
     }, key => settings[key], key => key);
 
-    assert.deepEqual(names(instance.engagement()), ['LIKE', 'SPEED']);
+    assert.deepEqual(names(instance.engagement()), ['LIKE']);
     settings.enableAIAskButton = true;
-    assert.deepEqual(names(instance.engagement()), ['YOUCHAT_BUTTON', 'LIKE', 'SPEED']);
+    assert.deepEqual(names(instance.engagement()), ['YOUCHAT_BUTTON', 'LIKE']);
     settings.enableAIAskButton = false;
     settings.enableSuperThanksButton = true;
-    assert.deepEqual(names(instance.engagement()), ['SUPER_THANKS', 'SHOPPING', 'LIKE', 'SPEED']);
+    assert.deepEqual(names(instance.engagement()), ['SUPER_THANKS', 'SHOPPING', 'LIKE']);
     settings.enableSuperThanksButton = false;
     settings.enableMPButton = true;
     settings.enablePreviousNextButtons = true;
-    assert.deepEqual(names(instance.settings()), ['PIP', 'PLAYBACK_SETTINGS']);
+    assert.deepEqual(names(instance.settings()), ['PLAYBACK_SETTINGS']);
     assert.equal(instance.previous(), 'previous');
     assert.deepEqual(names(nativeSettings), ['PLAYBACK_SETTINGS']);
     settings.enablePatchingVideoPlayer = false;
