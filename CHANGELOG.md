@@ -1,5 +1,13 @@
 # WeTube changelog
 
+## 2.0.15
+
+- Improve Super Thanks and Ask AI visibility controls where YouTube provides the buttons.
+- Open the optional WeTube Speed and Mini Player controls from Playback Settings. Turning off WeTube Speed preserves YouTube's native Speed control where available.
+- Keep the in-app Mini Player on NVIDIA Shield devices running Android 9 or earlier, where native PiP can lose the video surface.
+- Preserve the existing settings backup format and support signed in-place upgrades.
+- ARM64 is stable. ARMv7 remains beta and uses a separate update channel.
+
 ## 2.0.14 · 2026-12-10
 
 Changes since 2.0.11.
