@@ -190,7 +190,7 @@ const observerPipEnter = new MutationObserver(() => {
     }
 });
 
-observerPipEnter.observe(document.body, { childList: true, subtree: true });
+observerPipEnter.observe(document, { childList: true, subtree: true });
 
 export {
     enablePip,

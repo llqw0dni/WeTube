@@ -1,48 +1,55 @@
 import { configChangeEmitter, configRead } from '../config.js';
 
-configChangeEmitter.addEventListener('configChange', (event) => {
-    const { key, value } = event.detail;
-    if (key === 'enableWhoIsWatchingMenu') {
-        disableWhosWatching(value);
-    }
-});
-
+const storageKey = 'yt.leanback.default::recurring_actions';
+const actionKeys = [
+    'startup-screen-account-selector-with-guest',
+    'whos_watching_fullscreen_zero_accounts',
+    'startup-screen-signed-out-welcome-back',
+];
+const day = 24 * 60 * 60 * 1000;
 let interval;
 
-function disableWhosWatching(value) {
-    const LeanbackRecurringActions = JSON.parse(localStorage['yt.leanback.default::recurring_actions']);
-    const shouldPermanentlyEnable = configRead('permanentlyEnableWhoIsWatchingMenu');
-    const date = new Date();
-    if (!value) {
-        // Setting it after 7 days should be enough, as it'll get executed every time the app launches.
-        date.setDate(date.getDate() + 7);
-        LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"] && 
-            (LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"].lastFired = date.getTime());
-        LeanbackRecurringActions.data.data.whos_watching_fullscreen_zero_accounts.lastFired = date.getTime();
-        LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"] && 
-            (LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"].lastFired = date.getTime());
-        localStorage['yt.leanback.default::recurring_actions'] = JSON.stringify(LeanbackRecurringActions);
-    } else {
-        // Do nothing if the last fired action is less than 2 hours ago.
-        if (date.getTime() - LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"]?.lastFired > 0 && date.getTime() - LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"]?.lastFired < 2 * 60 * 60 * 1000
-        && !shouldPermanentlyEnable) {
-            return;
-        }
-        function setActions() {
-            LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"] && 
-                (LeanbackRecurringActions.data.data["startup-screen-account-selector-with-guest"].lastFired = date.getTime());
-            LeanbackRecurringActions.data.data.whos_watching_fullscreen_zero_accounts.lastFired = date.getTime();
-            LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"] &&
-                (LeanbackRecurringActions.data.data["startup-screen-signed-out-welcome-back"].lastFired = date.getTime());
-            localStorage['yt.leanback.default::recurring_actions'] = JSON.stringify(LeanbackRecurringActions);
-        }
-        setActions();
-        if (shouldPermanentlyEnable) {
-            date.setDate(date.getDate() - 7);
-            setActions();
-            interval = setInterval(setActions, 60 * 1000);
-        } else if (interval) clearInterval(interval);
+function applyWhoIsWatching() {
+    try {
+        const saved = localStorage.getItem(storageKey);
+        if (!saved) return false;
+        const entry = JSON.parse(saved);
+        const actions = entry?.data?.data;
+        if (!actions || typeof actions !== 'object') return false;
+        const available = actionKeys.filter(key => actions[key] && typeof actions[key] === 'object');
+        if (!available.length) return false;
+
+        const show = configRead('enableWhoIsWatchingMenu');
+        const always = configRead('permanentlyEnableWhoIsWatchingMenu');
+        const now = Date.now();
+        const lastFired = actions[actionKeys[0]]?.lastFired;
+        if (show && !always && now > lastFired && now - lastFired < 2 * 60 * 60 * 1000) return true;
+        const desired = show ? (always ? now - 7 * day : now) : now + 7 * day;
+        for (const key of available) actions[key].lastFired = desired;
+        localStorage.setItem(storageKey, JSON.stringify(entry));
+        return true;
+    } catch {
+        // Fresh profiles and upstream schema changes must not interrupt other features.
+        return false;
     }
 }
 
-disableWhosWatching(configRead('enableWhoIsWatchingMenu'));
+function synchronize() {
+    clearInterval(interval);
+    const pending = !applyWhoIsWatching();
+    const repeat = configRead('enableWhoIsWatchingMenu') && configRead('permanentlyEnableWhoIsWatchingMenu');
+    if (pending) {
+        interval = setTimeout(() => {
+            applyWhoIsWatching();
+            if (repeat) interval = setInterval(applyWhoIsWatching, 60 * 1000);
+        }, 1500);
+    } else if (repeat) {
+        interval = setInterval(applyWhoIsWatching, 60 * 1000);
+    }
+}
+
+configChangeEmitter.addEventListener('configChange', ({ detail: { key } }) => {
+    if (key === 'enableWhoIsWatchingMenu' || key === 'permanentlyEnableWhoIsWatchingMenu') synchronize();
+});
+
+synchronize();
