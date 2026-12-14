@@ -117,10 +117,11 @@
         <h2>Install on Android TV</h2>
         <h3>ARM64 — Stable</h3>
         <p>For devices that list <code>arm64-v8a</code>. Tested on NVIDIA Shield TV Pro with Android 9.</p>
+        <p>On NVIDIA Shield with Android 9 or earlier, open Playback Settings to use the internal Mini Player. Native Android picture-in-picture is disabled on these devices.</p>
         <div class="actions"><a class="button primary" href="@@APK_URL@@">Download @@VERSION@@</a><a href="@@CHECKSUM_URL@@">@@CHECKSUM_LABEL@@</a></div>
         <h3>ARMv7 — Beta 1</h3>
-        <p>For 32-bit ARM devices running Android 7.0 or later. Installation and native library loading passed in an emulator. Physical compatibility, including KPN TV+ boxes, is unverified. Update beta builds manually.</p>
-        <div class="actions"><a class="button secondary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/WeTube-armv7.apk">Download ARMv7 Beta</a><a href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/SHA256SUMS.txt">SHA-256 checksum</a><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.14-armv7-beta.1">Beta notes</a></div>
+        <p>For devices running Android 7.0 or later that list <code>armeabi-v7a</code> without <code>arm64-v8a</code>. A community device with <code>armeabi-v7a,armeabi</code> ran the prior ARMv7 beta. Physical compatibility of this update and KPN TV+ compatibility remain unverified.</p>
+        <div class="actions"><a class="button secondary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/WeTube-armv7.apk">Download ARMv7 Beta</a><a href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/SHA256SUMS.txt">SHA-256 checksum</a><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.15-armv7-beta.1">Beta notes</a></div>
       </div>
       <ol>
         <li>From a computer with authorized ADB access to your TV, run <code>adb shell getprop ro.product.cpu.abilist</code>. Choose ARM64 Stable if <code>arm64-v8a</code> appears. Choose ARMv7 Beta if <code>armeabi-v7a</code> appears without <code>arm64-v8a</code>.</li>

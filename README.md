@@ -9,14 +9,14 @@ I started WeTube so my family could use the familiar YouTube TV interface on com
 
 WeTube is free and developed independently of YouTube. For a comparison of the interface approaches taken by WeTube, SmartTube and TizenTube Cobalt, see the [website FAQ](https://llqw0dni.github.io/WeTube/#faq).
 
-WeTube 2.0.14 adds TV-remote backup and restore from Downloads and fixes the automatic-caption guard so it preserves later manual choices. Tested on an NVIDIA Shield TV Pro with Android 9.
+WeTube 2.0.15 is a reliability update for the YouTube TV player. Use the playback Settings menu for WeTube Speed and Mini Player.
 
 ## Download
 
 | Build | Use it when Android reports | Downloads |
 | --- | --- | --- |
 | **ARM64 — Stable** | `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/latest/download/WeTube-arm64.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/latest/download/SHA256SUMS.txt) |
-| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.14-armv7-beta.1) |
+| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.15-armv7-beta.1) |
 
 On a computer with authorized ADB access to your TV, run `adb shell getprop ro.product.cpu.abilist` to see the ABIs Android can run. If it lists both ARM ABIs, use ARM64 Stable. The ARMv7 beta requires Android 7.0 (API 24) or later. Installation and native library loading passed on an emulator. Physical compatibility, including KPN TV+ boxes, is unverified. ARMv7 beta updates are manual.
 
@@ -56,6 +56,18 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 The crossed-out DeArrow logo means no replacement is available for that video. [See the badge on an actual WeTube card](https://llqw0dni.github.io/WeTube/#dearrow-unavailable).
 
 ## Compatibility notes
+
+On NVIDIA Shield devices running Android 9 or earlier, use the internal
+Mini Player from Playback Settings. Native Android picture-in-picture is
+disabled on these devices because it can enter a pinned window without
+displaying video.
+
+ARM64 is the stable channel. ARMv7 is a separate beta channel for Android
+7.0 or later with `armeabi-v7a`. A community tester confirmed the prior
+2.0.14 ARMv7 beta on a device with ABI list `armeabi-v7a,armeabi`.
+Physical compatibility of this ARMv7 update and KPN TV+ Box compatibility
+remain unverified. [Community device report](https://github.com/llqw0dni/WeTube/issues/1#issuecomment-7651014895)
+
 
 Automatic frame-rate switching requires **Android 11 or newer** and compatible display hardware. Android 9 Shield verification covers playback and manual quality selection. Video branding, original-language choices and channel filtering depend on available metadata and supported shelves.
 
