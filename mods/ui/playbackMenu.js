@@ -2,6 +2,10 @@ const speedIcons = new Set(['SLOW_MOTION_VIDEO', 'SPEEDOMETER']);
 const originalRows = new WeakMap();
 const injectedRows = new WeakSet();
 
+export function supportsNativePip(bridge = globalThis.window?.h5vcc?.tizentube) {
+    return !!bridge?.HasSystemFeature?.('android.software.picture_in_picture');
+}
+
 export function updatePlaybackMenu(action, read, { buttonItem, translate, supportsPip }) {
     const list = action?.popup?.overlaySectionRenderer?.overlay?.overlayTwoPanelRenderer?.actionPanel
         ?.overlayPanelRenderer?.content?.overlayPanelItemListRenderer;

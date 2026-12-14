@@ -1,3 +1,4 @@
+import { supportsNativePip } from './playbackMenu.js';
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer, overlayMessageRenderer, scrollPaneRenderer, QrCodeRenderer } from './ytUI.js';
 import { getSupportImage } from './supportWeTube.js';
@@ -354,11 +355,11 @@ export default function modernUI(update, parameters) {
                             icon: 'CLEAR_COOKIES',
                             value: 'enableMPButton'
                         },
-                        {
+                        ...(supportsNativePip() ? [{
                             name: t('settings.options.videoPlayer.options.patching.options.preferPipMenu'),
                             icon: 'CLEAR_COOKIES',
                             value: 'enableSwapMPWithPIP'
-                        }
+                        }] : [])
                     ]
                 },
                 {

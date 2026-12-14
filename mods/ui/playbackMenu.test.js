@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { updatePlaybackMenu } from './playbackMenu.js';
+import { supportsNativePip, updatePlaybackMenu } from './playbackMenu.js';
 
 const row = (title, icon, commands) => ({
     compactLinkRenderer: {
@@ -56,4 +56,12 @@ test('PiP preference avoids duplicate rows and falls back on devices without pla
     assert.ok(names(list).includes('player.miniPlayer'));
     assert.ok(!names(list).includes('player.pictureInPicture'));
     assert.doesNotThrow(() => updatePlaybackMenu({}, read, dependencies));
+});
+
+test('native PiP requires the runtime to report support', () => {
+    assert.equal(supportsNativePip({}), false);
+    assert.equal(supportsNativePip({ HasSystemFeature: () => false }), false);
+    assert.equal(supportsNativePip({
+        HasSystemFeature: feature => feature === 'android.software.picture_in_picture'
+    }), true);
 });

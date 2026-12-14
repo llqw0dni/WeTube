@@ -114,6 +114,45 @@
    @CalledByNative
    protected boolean installAppFromURL(String url) {
      java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newSingleThreadExecutor();
+@@ -1151,22 +1174,28 @@
+     }
+   }
+ 
++  private boolean supportsNativePip() {
++    // Shield Android 9 can enter the pinned stack while losing its video surface.
++    boolean olderShield = Build.VERSION.SDK_INT <= Build.VERSION_CODES.P
++        && ("NVIDIA".equalsIgnoreCase(Build.MANUFACTURER)
++            || "NVIDIA".equalsIgnoreCase(Build.BRAND));
++    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !olderShield
++        && mAppContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE);
++  }
++
+   @CalledByNative
+   protected void enterPIP() {
+-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+-      Activity activity = mActivityHolder.get();
+-      if (activity.getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) {
+-        Rational aspectRatio = new Rational(1920, 1080);
+-            PictureInPictureParams params = new PictureInPictureParams.Builder()
+-                    .setAspectRatio(aspectRatio)
+-                    .build();
+-            Boolean result = activity.enterPictureInPictureMode(params);
+-      }
+-    }
++    Activity activity = mActivityHolder.get();
++    if (activity == null || !supportsNativePip()) return;
++    PictureInPictureParams params = new PictureInPictureParams.Builder()
++        .setAspectRatio(new Rational(1920, 1080))
++        .build();
++    activity.enterPictureInPictureMode(params);
+   }
+ 
+   @CalledByNative
+   protected boolean hasSystemFeature(String featureName) {
++    if (PackageManager.FEATURE_PICTURE_IN_PICTURE.equals(featureName)) return supportsNativePip();
+     return mAppContext.getPackageManager().hasSystemFeature(featureName);
+   }
+ 
 --- a/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
 +++ b/cobalt/android/apk/app/src/main/java/dev/cobalt/coat/CobaltActivity.java
 @@ -415,4 +415,208 @@

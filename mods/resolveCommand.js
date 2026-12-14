@@ -3,7 +3,7 @@ import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow, showSupportWeTube, showBlockedChannels } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
-import { updatePlaybackMenu } from './ui/playbackMenu.js';
+import { supportsNativePip, updatePlaybackMenu } from './ui/playbackMenu.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updater.js';
 import { t } from 'i18next';
@@ -85,7 +85,7 @@ export function patchResolveCommand() {
                     updatePlaybackMenu(cmd.openPopupAction, configRead, {
                         buttonItem,
                         translate: t,
-                        supportsPip: !!window.h5vcc?.tizentube?.HasSystemFeature?.('android.software.picture_in_picture')
+                        supportsPip: supportsNativePip()
                     });
                 } else if (cmd?.watchEndpoint?.videoId) {
                     window.isPipPlaying = false;
