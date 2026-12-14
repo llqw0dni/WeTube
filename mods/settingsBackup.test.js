@@ -64,3 +64,14 @@ test('rejects invalid imports before modifying preferences', async () => {
     assert.throws(() => config.restoreSettingsBackup(partial));
     assert.equal(config.configRead('enableDeArrow'), false);
 });
+
+test('legacy codec choice uses the same portable preference as the player menu', async () => {
+    globalThis.window = { localStorage: { [configKey]: JSON.stringify({
+        preferredVideoCodec: 'av01', sponsorBlockManualDefaultsMigrated: true,
+    }) } };
+    const source = await import('./config.js?codec-migration');
+    assert.equal(source.configRead('videoPreferredCodec'), 'av01');
+    const backup = source.exportSettingsBackup();
+    assert.equal(source.previewSettingsBackup(backup).videoPreferredCodec, 'av01');
+    assert.equal(Object.hasOwn(source.previewSettingsBackup(backup), 'preferredVideoCodec'), false);
+});
