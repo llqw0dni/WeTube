@@ -66,7 +66,9 @@ ARM64 is the stable channel. ARMv7 is a separate beta channel for Android
 7.0 or later with `armeabi-v7a`. A community tester confirmed the prior
 2.0.14 ARMv7 beta on a device with ABI list `armeabi-v7a,armeabi`.
 Physical compatibility of this ARMv7 update and KPN TV+ Box compatibility
-remain unverified. [Community device report](https://github.com/llqw0dni/WeTube/issues/1#issuecomment-7651014895)
+remain unverified. Install the 2.0.15 ARMv7 beta manually over 2.0.14.
+Starting with 2.0.15, ARMv7 update checks use the beta channel.
+[Community device report](https://github.com/llqw0dni/WeTube/issues/1#issuecomment-7651014895)
 
 
 Automatic frame-rate switching requires **Android 11 or newer** and compatible display hardware. Android 9 Shield verification covers playback and manual quality selection. Video branding, original-language choices and channel filtering depend on available metadata and supported shelves.
