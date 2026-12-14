@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://llqw0dni.github.io/WeTube/assets/wetube-settings-android-tv.jpg">
   <meta property="og:image:alt" content="WeTube Settings showing Ad Block, SponsorBlock, DeArrow and Blocked Channels">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WeTube", "description": "YouTube on your terms. A community-oriented Android TV client based on TizenTube Cobalt.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android TV", "softwareVersion": "2.0.14", "url": "https://llqw0dni.github.io/WeTube/", "downloadUrl": "https://github.com/llqw0dni/WeTube/releases/download/v2.0.14/WeTube-arm64.apk", "screenshot": "https://llqw0dni.github.io/WeTube/assets/wetube-settings-android-tv.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WeTube", "description": "YouTube on your terms. A community-oriented Android TV client based on TizenTube Cobalt.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android TV", "softwareVersion": "2.0.15", "url": "https://llqw0dni.github.io/WeTube/", "downloadUrl": "https://github.com/llqw0dni/WeTube/releases/download/v2.0.15/WeTube-arm64.apk", "screenshot": "https://llqw0dni.github.io/WeTube/assets/wetube-settings-android-tv.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -31,8 +31,8 @@
         <p class="platform">Android TV · ARM64 stable · ARMv7 beta</p>
         <h1 id="headline">YouTube on<br>your terms.</h1>
         <p class="lede">The familiar YouTube TV interface with ad blocking, community-powered video tools, and settings built for your remote.</p>
-        <div class="actions"><a class="button primary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.14/WeTube-arm64.apk">Download ARM64 Stable <span aria-hidden="true">↓</span></a><a class="button secondary" href="#install">All downloads</a></div>
-        <p class="meta">Stable 2.0.14 · Tested on NVIDIA Shield TV Pro with Android 9</p>
+        <div class="actions"><a class="button primary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.15/WeTube-arm64.apk">Download ARM64 Stable <span aria-hidden="true">↓</span></a><a class="button secondary" href="#install">All downloads</a></div>
+        <p class="meta">Stable 2.0.15 · Tested on NVIDIA Shield TV Pro with Android 9</p>
       </div>
       <figure class="screen">
         <img src="assets/wetube-settings-android-tv.jpg" width="1600" height="900" alt="WeTube Settings alongside the YouTube TV settings menu, with Ad Block, SponsorBlock, DeArrow and Blocked Channels visible" fetchpriority="high">
@@ -117,10 +117,11 @@
         <h2>Install on Android TV</h2>
         <h3>ARM64 — Stable</h3>
         <p>For devices that list <code>arm64-v8a</code>. Tested on NVIDIA Shield TV Pro with Android 9.</p>
-        <div class="actions"><a class="button primary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.14/WeTube-arm64.apk">Download 2.0.14</a><a href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.14/SHA256SUMS.txt">SHA-256 checksum</a></div>
+        <p>On NVIDIA Shield with Android 9 or earlier, open Playback Settings to use the internal Mini Player. Native Android picture-in-picture is disabled on these devices.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.15/WeTube-arm64.apk">Download 2.0.15</a><a href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.15/SHA256SUMS.txt">SHA-256 checksum</a></div>
         <h3>ARMv7 — Beta 1</h3>
-        <p>For 32-bit ARM devices running Android 7.0 or later. Installation and native library loading passed in an emulator. Physical compatibility, including KPN TV+ boxes, is unverified. Update beta builds manually.</p>
-        <div class="actions"><a class="button secondary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/WeTube-armv7.apk">Download ARMv7 Beta</a><a href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.14-armv7-beta.1/SHA256SUMS.txt">SHA-256 checksum</a><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.14-armv7-beta.1">Beta notes</a></div>
+        <p>For devices running Android 7.0 or later that list <code>armeabi-v7a</code> without <code>arm64-v8a</code>. A community device with <code>armeabi-v7a,armeabi</code> ran the prior ARMv7 beta. Physical compatibility of this update and KPN TV+ compatibility remain unverified.</p>
+        <div class="actions"><a class="button secondary" href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/WeTube-armv7.apk">Download ARMv7 Beta</a><a href="https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/SHA256SUMS.txt">SHA-256 checksum</a><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.15-armv7-beta.1">Beta notes</a></div>
       </div>
       <ol>
         <li>From a computer with authorized ADB access to your TV, run <code>adb shell getprop ro.product.cpu.abilist</code>. Choose ARM64 Stable if <code>arm64-v8a</code> appears. Choose ARMv7 Beta if <code>armeabi-v7a</code> appears without <code>arm64-v8a</code>.</li>
@@ -130,8 +131,8 @@
       </ol>
     </section>
     <section class="wrap section split" id="changes">
-      <div><h2>Latest stable release</h2><p class="platform">2.0.14 · <time datetime="2026-12-10">2026-12-10</time></p><p><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.14">Release notes on GitHub ↗</a></p><p><a href="https://github.com/llqw0dni/WeTube/blob/main/CHANGELOG.md">Full changelog ↗</a></p></div>
-      <div class="release" tabindex="0" aria-label="Release notes"><p>Changes since 2.0.11.</p><h3>Added</h3><ul><li>Save backup to Downloads saves local JSON directly from WeTube. Android 9 may ask for storage permission on first use.</li><li>Restore from Downloads lists WeTube backups with D-pad selection and a Cancel-first restore confirmation.</li><li>Import with a file manager opens a compatible installed picker for backups stored elsewhere.</li></ul><h3>Changed</h3><ul><li>Backup filenames include the device’s local date and time. Direct Downloads exports use a unique suffix.</li><li>The system picker is still available when choosing another export or import location. The existing JSON format and validation continue to support older backups.</li></ul><h3>Fixed</h3><ul><li>Limit the optional automatic-caption guard to playback startup so manual subtitle choices stay available during playback.</li></ul><ul><li>TV remote export and restore within Downloads work without navigating the system Files picker on the Shield.</li></ul><h3>Removed</h3><ul><li>Disabled Android debug and shell profiling flags for the distributed APK and removed a playback-context debug log.</li></ul><h3>Compatibility</h3><p>Signed for ARM64 Android TV. Tested on NVIDIA Shield TV Pro with Android 9. Install over the existing WeTube app to preserve settings and sign-in. Downloads is the preferred location for settings backups on Android TV. Automatic frame-rate matching depends on Android 11 or newer and compatible display hardware.</p></div>
+      <div><h2>Latest stable release</h2><p class="platform">2.0.15 · <time datetime="2026-12-14">2026-12-14</time></p><p><a href="https://github.com/llqw0dni/WeTube/releases/tag/v2.0.15">Release notes on GitHub ↗</a></p><p><a href="https://github.com/llqw0dni/WeTube/blob/main/CHANGELOG.md">Full changelog ↗</a></p></div>
+      <div class="release" tabindex="0" aria-label="Release notes"><ul><li>Improve player-button visibility controls, including Super Thanks and Ask AI on eligible videos.</li><li>Move the optional WeTube Speed and Mini Player controls into the playback Settings menu. The native Speed control remains available when offered by YouTube and the WeTube control is disabled.</li><li>Keep the in-app Mini Player on NVIDIA Shield devices running Android 9 or earlier, where native PiP can lose the video surface.</li><li>Preserve signed-in sessions and existing WeTube preferences for in-place updates with the same signing identity.</li><li>ARMv7 remains beta. The prior ARMv7 device report covers `armeabi-v7a,armeabi`. KPN compatibility is unverified.</li></ul></div>
     </section>
     <section class="wrap section" id="faq">
       <h2>Frequently asked questions</h2>
