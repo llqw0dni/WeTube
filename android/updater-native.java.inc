@@ -68,7 +68,7 @@
   }
 
   @SuppressWarnings("deprecation")  // Compare legacy signature arrays consistently on API 24+.
-  private boolean verifyWeTubeUpdate(java.io.File apk) throws android.content.pm.PackageManager.NameNotFoundException {
+  private boolean verifyWeTubeUpdate(java.io.File apk) throws android.content.pm.PackageManager.NameNotFoundException, java.io.IOException {
     android.content.pm.PackageManager pm = mAppContext.getPackageManager();
     int flags = android.content.pm.PackageManager.GET_SIGNATURES;
     android.content.pm.PackageInfo installed = pm.getPackageInfo(mAppContext.getPackageName(), flags);
@@ -77,6 +77,17 @@
         || candidate.signatures == null || installed.signatures == null
         || !java.util.Arrays.equals(installed.signatures, candidate.signatures)) {
       return false;
+    }
+    String nativePrefix = android.os.Process.is64Bit() ? "lib/arm64-v8a/" : "lib/armeabi-v7a/";
+    try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(apk)) {
+      if (zip.getEntry(nativePrefix + "libchrobalt.so") == null) return false;
+      java.util.Enumeration<? extends java.util.zip.ZipEntry> entries = zip.entries();
+      while (entries.hasMoreElements()) {
+        String name = entries.nextElement().getName();
+        if (name.startsWith("lib/") && name.endsWith(".so") && !name.startsWith(nativePrefix)) {
+          return false;
+        }
+      }
     }
     return android.os.Build.VERSION.SDK_INT >= 28
         ? candidate.getLongVersionCode() > installed.getLongVersionCode()

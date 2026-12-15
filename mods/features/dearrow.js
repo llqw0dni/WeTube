@@ -314,6 +314,15 @@ function loadThumbnail(id, data) {
   return thumbnails.get(data);
 }
 
+// Player overlays and other non-card DOM churn cannot change a renderer's branding.
+export function affectsRenderedCard({ type, target, addedNodes, removedNodes }) {
+  const element = type === 'characterData' ? target.parentElement : target;
+  if (element?.closest?.(cardSelector)) return true;
+  if (type !== 'childList') return false;
+  return [...addedNodes, ...removedNodes].some(node =>
+    node.matches?.(cardSelector) || node.querySelector?.(cardSelector));
+}
+
 function watchRenderedCards() {
   const visibleCards = new WeakMap();
   let scheduled = false;
@@ -417,11 +426,7 @@ function watchRenderedCards() {
   }
 
   new MutationObserver(mutations => {
-    if (mutations.some(({ type, target }) => {
-      if (type === 'childList') return true;
-      const element = type === 'characterData' ? target.parentElement : target;
-      return element?.closest(cardSelector);
-    })) schedule();
+    if (mutations.some(affectsRenderedCard)) schedule();
   }).observe(document, {
     childList: true,
     characterData: true,
