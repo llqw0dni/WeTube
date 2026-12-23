@@ -160,8 +160,11 @@ function customAction(action, parameters) {
             configWrite('dontCheckUpdateUntil', parameters);
             break;
         case 'UPDATE_DOWNLOAD':
-            window.h5vcc.tizentube.InstallAppFromURL(parameters);
-            showToast(t('settings.options.updater.downloading.title'), t('settings.options.updater.downloading.subtitle'));
+            if (window.h5vcc.tizentube.InstallAppFromURL(parameters)) {
+                showToast(t('settings.options.updater.downloading.title'), t('settings.options.updater.downloading.subtitle'));
+            } else {
+                showToast(t('settings.options.updater.checkFailed.title'), t('settings.options.updater.checkFailed.subtitle'));
+            }
             break;
         case 'SET_PLAYER_SPEED':
             const speed = Number(parameters);

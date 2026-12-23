@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 globalThis.window = { localStorage: { 'ytaf-configuration': '{}' } };
 const { configWrite } = await import('../config.js');
-const { default: install, brandVideoCards, withBrandedResponses } = await import('./dearrow.js');
+const { default: install, affectsRenderedCard, brandVideoCards, withBrandedResponses } = await import('./dearrow.js');
 
 const tile = (id, fields = {}) => ({ tileRenderer: {
   contentId: id,
@@ -192,4 +192,20 @@ test('returns original cards after a branding error and makes no requests when d
   configWrite('enableDeArrow', false);
   await brandVideoCards({ items: [card] });
   assert.equal(requests, 1);
+});
+
+test('ignores unrelated playback DOM churn while detecting card insertion and recycling', () => {
+  const outside = { closest: () => null };
+  const existingCardChild = { closest: () => ({}) };
+  const card = { matches: () => true };
+  const shelf = { matches: () => false, querySelector: () => card };
+  const overlay = { matches: () => false, querySelector: () => null };
+  const children = (addedNodes, removedNodes = [], target = outside) =>
+    ({ type: 'childList', target, addedNodes, removedNodes });
+  assert.equal(affectsRenderedCard(children([overlay])), false);
+  assert.equal(affectsRenderedCard(children([card])), true);
+  assert.equal(affectsRenderedCard(children([shelf])), true);
+  assert.equal(affectsRenderedCard(children([], [shelf])), true);
+  assert.equal(affectsRenderedCard(children([overlay], [], existingCardChild)), true);
+  assert.equal(affectsRenderedCard({ type: 'characterData', target: { parentElement: existingCardChild } }), true);
 });
