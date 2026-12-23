@@ -1,5 +1,18 @@
 # WeTube changelog
 
+## 2.0.16 · 2026-12-23
+
+### Changed
+
+- Harden native update transfers with HTTPS host validation, size and time limits, and APK identity, signature, architecture and version checks before installer handoff.
+- Reduce redundant DeArrow shelf scans during unrelated player overlays.
+
+### Fixed
+
+- Preserve the native architecture bridge together with the backup picker patch.
+
+Verified on NVIDIA Shield TV Pro with Android 9. Initial 32-bit KPN DIW7022 installation and operation were reported by the owner; full feature testing remains ongoing. ARMv7 remains beta. The native updater handoff requires a subsequent eligible version for end-to-end testing.
+
 ## 2.0.15
 
 - Improve Super Thanks and Ask AI visibility controls where YouTube provides the buttons.
