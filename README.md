@@ -9,16 +9,16 @@ I started WeTube so my family could use the familiar YouTube TV interface on com
 
 WeTube is free and developed independently of YouTube. For a comparison of the interface approaches taken by WeTube, SmartTube and TizenTube Cobalt, see the [website FAQ](https://llqw0dni.github.io/WeTube/#faq).
 
-WeTube 2.0.15 is a reliability update for the YouTube TV player. Use the playback Settings menu for WeTube Speed and Mini Player.
+WeTube 2.0.16 improves native update handling and reduces redundant DeArrow shelf scans. ARM64 is stable and ARMv7 remains beta.
 
 ## Download
 
 | Build | Use it when Android reports | Downloads |
 | --- | --- | --- |
 | **ARM64 — Stable** | `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/latest/download/WeTube-arm64.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/latest/download/SHA256SUMS.txt) |
-| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/download/v2.0.15-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.15-armv7-beta.1) |
+| **ARMv7 — Beta 1** | `armeabi-v7a` without `arm64-v8a` | [APK](https://github.com/llqw0dni/WeTube/releases/download/v2.0.16-armv7-beta.1/WeTube-armv7.apk) · [SHA-256](https://github.com/llqw0dni/WeTube/releases/download/v2.0.16-armv7-beta.1/SHA256SUMS.txt) · [Beta notes](https://github.com/llqw0dni/WeTube/releases/tag/v2.0.16-armv7-beta.1) |
 
-On a computer with authorized ADB access to your TV, run `adb shell getprop ro.product.cpu.abilist` to see the ABIs Android can run. If it lists both ARM ABIs, use ARM64 Stable. The ARMv7 beta requires Android 7.0 (API 24) or later. Installation and native library loading passed on an emulator. Physical compatibility, including KPN TV+ boxes, is unverified. ARMv7 beta updates are manual.
+On a computer with authorized ADB access to your TV, run `adb shell getprop ro.product.cpu.abilist` to see the ABIs Android can run. Choose ARM64 Stable if both ARM ABIs are listed. Both packages require Android 7.0 (API 24) or later. Initial owner testing confirmed installation and basic operation on the KPN TV+ Box (Sagemcom DIW7022) with 32-bit Android 14. Broader feature testing and other KPN models remain open. ARMv7 has a separate beta update channel for newer base versions. Same-version beta updates require manual installation.
 
 Use your TV’s sideloading flow, or run `adb install -r WeTube-arm64.apk` or `adb install -r WeTube-armv7.apk` for the selected build. Downloader code [`3577273`](https://aftv.news/3577273) serves ARM64 Stable. See [APK verification](./SECURITY.md) for signing information and [privacy documentation](./PRIVACY.md) for what WeTube stores and sends.
 
@@ -40,7 +40,7 @@ Open **WeTube Settings** in the YouTube TV settings menu.
 | Channel blocking | Block channels locally and manage them in WeTube Settings. Filter video cards where the channel ID can be identified. YouTube’s recommendation feedback remains a separate action. |
 | Sidebar and startup | Open the signed-in account’s Watch Later playlist from the configurable sidebar shortcut. Pin channels with their avatars, reorder or hide sidebar items, hide sidebar channels, sort subscriptions alphabetically, choose the startup page, and optionally reload Home on startup. Reopen an older pinned channel to refresh its avatar. |
 | TV interface | Hide watched videos on selected pages with a configurable threshold. Control Shorts, video previews, thumbnail quality and focus sizing, layout fixes, the clock, screen dimming, the screen-off playback action, viewing prompts, the paid promotion overlay, profile selection, and welcome or guest sign-in reminders. |
-| App updates | Manually check for a new WeTube version or enable startup checks. The Android updater can download the ARM64 release from GitHub. |
+| App updates | Manually check for a new WeTube version or enable startup checks. The Android updater selects the appropriate ARM64 stable or ARMv7 beta channel, with native package and signature checks before installation. |
 
 
 ## WeTube on Android TV
